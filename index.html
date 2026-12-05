@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Regalos de Navidad y Reyes para Nel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6ec;--card:#ffffff;--ink:#23352b;--muted:#5d7066;--sage:#8fae8b;--deep:#2f5d46;--sun:#f5c95c;--chip:#e6efdc;--chipH:#d3e4c6;--line:#d9e3cf;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17221c;--card:#213128;--ink:#eaf2e4;--muted:#a9bcae;--sage:#8fae8b;--deep:#bfe0ac;--sun:#f5c95c;--chip:#2c4235;--chipH:#38543f;--line:#34493b}}
+:root[data-theme="dark"]{--bg:#17221c;--card:#213128;--ink:#eaf2e4;--muted:#a9bcae;--deep:#bfe0ac;--chip:#2c4235;--chipH:#38543f;--line:#34493b}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.55}
+.hero{position:relative;overflow:hidden;background:var(--deep);color:#fff;text-align:center;padding:56px 22px 70px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.hero>div{position:relative;max-width:640px;margin:0 auto}
+.hero h1{font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(2.4rem,9vw,4.2rem);line-height:1.05;margin:0 0 14px}
+.hero p{font-size:1.1rem;margin:0 auto;max-width:34em;color:#e8f2df}
+.name{display:inline-block;background:var(--sun);color:#3b3210;border-radius:999px;padding:2px 22px;transform:rotate(-2deg)}
+main{max-width:760px;margin:-34px auto 0;padding:0 16px 48px;position:relative}
+.how{background:var(--card);border:2px dashed var(--sage);border-radius:22px;padding:18px 22px;margin-bottom:22px;font-size:.98rem}
+.how b{font-family:Fredoka,sans-serif;font-weight:500;font-size:1.15rem;color:var(--deep)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+nav a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem;font-weight:600;color:var(--ink);text-decoration:none}
+nav a:hover,nav a:focus-visible{background:var(--chipH)}
+section{background:var(--card);border-radius:26px;padding:22px 22px 24px;margin-bottom:18px;border:1px solid var(--line)}
+section:nth-of-type(even){border-radius:26px 26px 26px 6px}
+h2{font-family:Fredoka,sans-serif;font-weight:500;font-size:1.5rem;margin:0 0 4px;display:flex;align-items:center;gap:12px;color:var(--deep)}
+h2 .em{font-size:1.7rem;background:var(--chip);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none}
+.note{margin:0 0 14px;color:var(--muted);font-size:.93rem}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a,.links span{display:inline-block;background:var(--chip);color:var(--ink);padding:8px 15px;border-radius:14px;font-size:.93rem;font-weight:600;text-decoration:none;border:1px solid transparent}
+.links a:hover,.links a:focus-visible{background:var(--chipH);border-color:var(--sage);outline:none}
+.links span{background:transparent;border:1px dashed var(--sage);color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:6px 20px 40px;font-size:.98rem}
+footer b{font-family:Fredoka,sans-serif;font-weight:500;color:var(--deep);font-size:1.3rem;display:block}
+@media(max-width:480px){section{padding:18px 16px 20px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#f5c95c"><path d="M80 60l6 14 15 2-11 10 3 15-13-8-13 8 3-15-11-10 15-2z"/><path d="M700 50l5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2z"/><circle cx="170" cy="230" r="5"/><circle cx="640" cy="215" r="7"/><circle cx="420" cy="40" r="4"/></g><g fill="#8fae8b"><circle cx="40" cy="190" r="34"/><circle cx="765" cy="140" r="44"/><circle cx="560" cy="285" r="30"/></g></svg>
+<div>
+<h1>Regalos de Navidad y Reyes para <span class="name">Nel</span></h1>
+<p>Hemos preparado una lista con cosas que de verdad vamos a usar. Elige lo que más te guste, ¡y gracias por tanto cariño!</p>
+</div>
+</header>
+<main>
+<div class="how"><b>Cómo funciona</b><br>Toca el nombre de una tienda para ver el producto. Hay varias opciones en cada categoría, elige la que prefieras. Si compras algo, avísanos para que no se repita.</div>
+<nav id="nav" aria-label="Categorías"></nav>
+<div id="list"></div>
+<footer><b>Feliz Navidad y feliz Reyes</b>Nel, Pablo y Lidia</footer>
+</main>
+<script>
+const D=[
+["comer","🥣","Para comer","Vajilla, tuppers y todo lo de la hora de la comida.",[
+["Tupper vaso de vidrio para cremitas","https://amzn.eu/d/09eTK30y"],
+["Tuppers monos apilables para llevar comida","https://amzn.eu/d/07aU1nYY"],
+["Rice by Rice","https://ricebyrice.com/es-eu/collections/kids-meal-time"],
+["Bubba Bear, vajilla de bambú (Amazon)","https://www.amazon.es/dp/B07M6SFKLB"],
+["Vajilla de bambú 3 piezas (Planeta Huerto)","https://www.planetahuerto.es/products/vajilla-de-bambu-natural-3-piezas-azul-capri"],
+["Vajilla de bambú 4 piezas (Planeta Huerto)","https://www.planetahuerto.es/products/vajilla-de-bambu-natural-4-piezas-azul-capri"],
+["Béaba, set de acero inoxidable (Amazon)","https://www.amazon.es/dp/B0D7QJF8LB"],
+["Vajilla de bambú con ventosa (Leroy Merlin)","https://www.leroymerlin.es/productos/vajilla-de-bambu-natural-para-bebe-con-ventosa-antideslizante-2-piezas-althea-living-color-verde-aguamarina-96913826.html"],
+["Oli &amp; Carol, Wally la sandía","https://oliandcarol.com/es/products/wally-the-watermelon-dinnerware-3-pieces-set"]]],
+["baberos","👶","Baberos y baberos bata","Para sobrevivir a las comidas.",[
+["Baberos (Amazon)","https://amzn.eu/d/0hRNPXGg"],
+["Babero con mangas, Vertbaudet","https://www.vertbaudet.es/babero-con-mangas-y-bolsillo-done-by-deer-verde.htm?ProductId=341015812&FiltreCouleur=1321"],
+["Babero bata (Amazon)","https://amzn.eu/d/0adYjuv4"],
+["Batas, Minicotón","https://minicoton.com/ca/collections/bata-escola-infantil"]]],
+["dientes","🦷","Primer cepillo y pasta","Para los primeros dientes.",[
+["Suavinex, cuidado dental","https://www.amazon.es/Suavinex-Inicio-Cuidado-Dental-Incluye/dp/B0FBT62GDM"],
+["NUK, kit Entrena 1","https://www.promofarma.com/es/nuk-cepillo-dental-entrena-1-kit/p-10953"],
+["Chicco, pack dental 6-36 meses","https://www.promofarma.com/es/chicco-pack-dental-azul-6-36-meses/p-384491"],
+["NUK, higiene dental (Amazon)","https://www.amazon.es/NUK-10256396-higiene-dientes-manzana/dp/B00SUPCIWU"]]],
+["playa","🏖️","Ropa de playa","Talla 10-12 meses: bañador, camiseta con protección solar, gafas de sol y crema solar para bebés.",[
+["Badawii Beachwear","https://badawiibeachwear.com/collections/banador-bebe"],
+["A l’agua patos","https://alaguapatos.es/collections/bano-bebe?page=1"],
+["Petit Bateau","https://www.petit-bateau.es/bebe-nino/ropa-et-accesorios/banadores-camisetas-uv-y-capas-de-bano/"]]],
+["mordedores","🍉","Mordedores","Para las encías en plena aventura.",[
+["Galleta mordedor Pilou, Jugar i Jugar","https://www.jugarijugar.com/galleta-mordedor-caucho-puce-pilou"],
+["Oli &amp; Carol, Wally la sandía","https://oliandcarol.com/es/products/wally-the-watermelon"],
+["Oli &amp; Carol, Arnold el aguacate","https://oliandcarol.com/es/collections/3-6-months/products/arnold-the-avocado"]]],
+["juguetes","🧸","Juguetes","Para jugar, descubrir y hacer ruido.",[
+["Puzzle con sonido, Melissa &amp; Doug","https://www.elcorteingles.es/juguetes/A200048969-puzzle-con-sonido-animales-de-la-granja-melissa-and-doug/"],
+["Tambor giratorio Montessori","https://www.jugarijugar.com/tambor-giratorio-afin-montessori"],
+["Bolas reflectantes misteriosas","https://www.jugarijugar.com/bolas-reflectantes-misteriosas-de-colores"],
+["Volúmenes geométricos sensoriales","https://www.jugarijugar.com/volumenes-geometricos-sensoriales-bebes"],
+["Tablero multiactividades de madera (Sklum)","https://www.sklum.com/es/comprar-juegos-de-madera/198404-tablero-multiactividades-en-madera-mahina-kids.html"],
+["Vasos apilables Science4you (Amazon)","https://amzn.eu/d/085ezf72"],
+["Mesa musical Janod Gioia (Amazon)","https://www.amazon.es/dp/B0CTKKV34Y"],
+["Mesa musical Janod Pure (Amazon)","https://www.amazon.es/dp/B085J1JB2L"],
+["Arco de juegos Deryan","https://es.deryan.com/products/deryan-speelboog"],
+["Álbum de fotos Tanzania (Vertbaudet)","https://www.vertbaudet.es/album-de-fotos-tanzania-naranja.htm?ProductId=620030987&FiltreCouleur=6610"]]],
+["carro","🛒","Colchonetas y sacos para el carro","Para los paseos de invierno y entretiempo.",[
+["Colchoneta Mimosa verde","https://walkingmum.com/producto/colchoneta-mimosa-verde/"],
+["Saco silla invierno Praliné vichy matcha","https://walkingmum.com/producto/saco-silla-invierno-praline-vichy-matcha-tog-35/"],
+["Saco silla invierno Zamboo (Amazon)","https://www.amazon.es/dp/B0HJWFS1TZ"],
+["Saco silla Mimosa entretiempo","https://walkingmum.com/producto/saco-silla-mimosa-entretiempo-verde/"],
+["Saco silla entretiempo Praline vichy","https://walkingmum.com/producto/saco-silla-entretiempo-praline-vichy-rayas-matcha-tog-25/"]]],
+["tarjetas","🎁","Tarjetas regalo de ropa","Si prefieres dejar que elijamos nosotros la ropa.",[
+["H&amp;M","https://www2.hm.com/es_es/service-clients/gift-card.html"],
+["Mango","https://shop.mango.com/es/es/gift-voucher"],
+["Molis &amp; Co","https://molisandco.com/products/tarjeta-regalo-digital"],
+["Minicotón","https://minicoton.com/products/gift-card?variant=45235869286590"],
+["Tiny Cottons","https://tinycottons.com/es-es/collections/gift-card"],
+["Vertbaudet","https://www.vertbaudet.es/views/CarteCadeau/Consultation.aspx"],
+["Bitrix Kids","https://www.bitrix-kids.com/products/bitrix-kids-tarjeta-regalo?variant=43057234739451"]]]
+];
+const nav=document.getElementById("nav"),list=document.getElementById("list");
+D.forEach(([id,em,t,n,l])=>{
+nav.insertAdjacentHTML("beforeend",`<a href="#${id}">${em} ${t.split(" y ")[0]}</a>`);
+list.insertAdjacentHTML("beforeend",`<section id="${id}"><h2><span class="em">${em}</span>${t}</h2><p class="note">${n}</p><div class="links">${l.map(([a,u])=>u?`<a href="${u}" target="_blank" rel="noopener">${a}</a>`:`<span>${a}</span>`).join("")}</div></section>`);
+});
+</script>
+</body>
+</html>
